@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Node.js Application</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to My Node.js Application</h1>
+
+        <p>This application is running using Node.js.</p>
+
+        <button onclick="getMessage()">Click Me</button>
+
+        <h3 id="message"></h3>
+    </div>
+
+    <script>
+        async function getMessage() {
+            try {
+                const response = await fetch('/api/hello');
+
+                if (!response.ok) {
+                    throw new Error('Request failed');
+                }
+
+                const data = await response.json();
+
+                document.getElementById("message").innerText =
+                    data.message;
+            } catch (error) {
+                document.getElementById("message").innerText =
+                    "Unable to connect to the server.";
+            }
+        }
+    </script>
+
+</body>
+</html>
