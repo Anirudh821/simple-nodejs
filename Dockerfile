@@ -6,7 +6,7 @@ RUN npm ci --omit=dev
 FROM node:24-alpine 
 WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
-COPY --chown=node:node . .
+COPY . .
 USER node
 EXPOSE 3000
 CMD [ "node","server.js" ]
