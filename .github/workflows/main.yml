@@ -1,0 +1,52 @@
+name: first-nodejs
+
+on: 
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{matrix.os}}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest,ubuntu-latest,macos-latest]
+        node: [22,24]
+    steps:
+      - uses: actions/checkout@v7
+      - name: set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '${{matrix.node}}'
+          cache: npm
+      - name: install-dependency
+        run: npm ci
+      - name: run test
+        run: echo " test"
+      
+      - name: if failure
+        if: failure()
+        run: echo " Sorry the CI failed"
+  build_image:
+      runs-on: ubuntu-latest
+      steps:
+        - name: docker build
+          run: docker build -t myapp:v1 .
+        - name: docker image save
+          run: docker save myapp:v1 | gzip > myapp.tar.gz
+        - name: upload artifact
+          uses: actions/upload-artifact@v7
+          with:
+            name: user
+            path: myapp.tar.gz
+            retention-days: 5
+    
+      
+    
+    
